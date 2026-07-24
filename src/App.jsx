@@ -1,11 +1,27 @@
-console.log("APP FILE LOADED");
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import Portfolio from "./components/Portfolio";
+import Services from "./components/Services";
+import Team from "./components/Team";
+import Biography from "./components/Biography";
+import Stats from "./components/Stats";
+import LatestPosts from "./components/LatestPosts";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <h1 className="text-5xl font-bold text-blue-600">
-        Tailwind Working 🚀
-      </h1>
-    </div>
+    <>
+      <Navbar />
+      <Hero />
+      <Portfolio />
+       <Services />
+       <Team />
+       <Biography />
+       <Stats />
+       <LatestPosts />
+       <Contact />
+       <Footer />
+    </>
   );
 }
 
