@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import { useState } from "react";
 import heroBg from "../assets/images/hero-bg.jpg";
@@ -28,14 +29,25 @@ function Hero() {
   ];
 
   const [current, setCurrent] = useState(0);
+  const [animate, setAnimate] = useState(true);
 
   const nextSlide = () => {
-    setCurrent((current + 1) % slides.length);
-  };
+  setAnimate(false);
 
-  const prevSlide = () => {
-    setCurrent((current - 1 + slides.length) % slides.length);
-  };
+  setTimeout(() => {
+    setCurrent((prev) => (prev + 1) % slides.length);
+    setAnimate(true);
+  }, 200);
+};
+
+ const prevSlide = () => {
+  setAnimate(false);
+
+  setTimeout(() => {
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+    setAnimate(true);
+  }, 200);
+};
 
   return (
     <section
@@ -67,7 +79,10 @@ function Hero() {
 
   <div className="text-center max-w-[1200px] px-6">
      <h1
-  className="uppercase text-white text-[45px] lg:text-[60px] tracking-[4px] leading-none"
+     className={`uppercase text-white text-[45px] lg:text-[60px] tracking-[4px] leading-none transition-all duration-700 ${
+  animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+}`}
+
   style={{
     fontFamily: "Courier New",
     fontWeight: 400,
@@ -97,7 +112,10 @@ function Hero() {
 </h1>
 
     <p
-      className="text-white text-[18px] lg:text-[20px] leading-[27px] max-w-[640px] mx-auto mt-0"
+    className={`text-white text-[18px] lg:text-[20px] leading-[27px] max-w-[640px] mx-auto mt-0 transition-all duration-700 ${
+  animate ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+}`}
+
       style={{
         fontFamily: "Courier New",
       }}
@@ -131,15 +149,7 @@ function Hero() {
         ))}
       </div>
 
-      {/* Scroll Text */}
-      <div
-        className="absolute right-5 top-1/2 -translate-y-1/2 rotate-90 text-white/60 uppercase tracking-[10px] text-xs"
-        style={{
-          fontFamily: "Courier New",
-        }}
-      >
-        Scroll
-      </div>
+     
     </section>
   );
 }

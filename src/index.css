@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+.slick-list {
+  overflow: visible;
+}
+
+.slick-track {
+  display: flex;
+}
+
+.slick-slide > div {
+  margin: 0 10px;
+}
+

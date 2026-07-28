@@ -28,7 +28,7 @@ const stats = [
 ];
 function Stats() {
   return (
-<section className="pt-0 pb-28 bg-white">
+<section className="pt-0 pb-3 bg-white">
 <div className="text-center mb-16">
 
   <h2

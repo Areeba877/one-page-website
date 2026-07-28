@@ -27,19 +27,19 @@ function LatestPosts() {
 
   return (
     <section id="blog"
-    className="py-28 bg-white">
-      <div className="max-w-[1200px] mx-auto px-6">
-
+    className="pt-0 pb-2 bg-white">
+     <div className="max-w-[1200px] mx-auto px-6 flex flex-col items-center">
         {/* Heading */}
-        <h2
+ <h2
   style={{
     color: "#000",
     fontSize: "45px",
     fontFamily: "Courier New",
     fontWeight: "700",
     textTransform: "uppercase",
-    margin: "0 0 10px",
     textAlign: "center",
+    marginBottom: "8px",   // pehle 10px ya 0 0 10px tha
+    lineHeight: "1",       // ye add karo
   }}
 >
   LATEST POSTS
@@ -51,7 +51,8 @@ function LatestPosts() {
     fontSize: "18px",
     fontFamily: "Courier New",
     lineHeight: "24px",
-    margin: "0",
+    marginTop: "0",
+    marginBottom: "40px",   // images kitni paas chahiye us hisaab se 30-40px
     textAlign: "center",
   }}
 >
@@ -59,8 +60,7 @@ function LatestPosts() {
 </p>
 
         {/* Posts */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-0">
           {posts.map((post, index) => (
             <div key={index} className="bg-white">
 
